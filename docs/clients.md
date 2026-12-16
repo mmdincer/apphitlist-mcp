@@ -1,6 +1,6 @@
 # Client setup
 
-Endpoint: `https://apphitlist.com/api/mcp` (streamable HTTP). The server takes an API key, not OAuth. Your client must be able to send a custom `Authorization: Bearer <key>` header, or an `x-api-key: <key>` header. Clients that only support OAuth or no-auth connectors cannot connect.
+Endpoint: `https://apphitlist.com/api/mcp` (streamable HTTP). Send an API key as `Authorization: Bearer <key>` (or `x-api-key: <key>`). OAuth 2.1 is supported on the same URL for clients that open the browser consent flow (PKCE S256, dynamic client registration, refresh tokens). API keys are read-only unless created with write access; OAuth clients get write access only when the consent screen grants `mcp:write`.
 
 Create a key on the [MCP page](https://apphitlist.com/dashboard/mcp?utm_source=github&utm_medium=repo&utm_campaign=apphitlist-mcp&utm_content=clients) (free account). Every example uses the placeholder `YOUR_API_KEY`. Never commit a real key.
 
@@ -81,9 +81,20 @@ Claude Desktop's config file starts local (stdio) servers, so bridge the remote 
 }
 ```
 
+## Claude and ChatGPT connectors (OAuth)
+
+Clients that support remote MCP connectors with OAuth can add the server URL directly without an API key. Enter `https://apphitlist.com/api/mcp`, sign in to AppHitlist, and review the consent screen:
+
+- Read permission (`mcp`): the same App Store data your account can see.
+- Write permission (`mcp:write`): only when the client asks for it; lets the agent track keywords, add or remove competitors, follow or unfollow apps and update alert preferences.
+
+The consent screen lists the write permission separately. You can cancel there and nothing is granted. MCP clients that ask for approval show each write tool call before it runs; you can also decline there.
+
 ## Other clients
 
-Any MCP client that supports streamable HTTP and custom headers works. Point it at the endpoint above and send `Authorization: Bearer YOUR_API_KEY`. Gateways that cannot set `Authorization` can send `x-api-key: YOUR_API_KEY`.
+Any MCP client that supports streamable HTTP and either bearer headers or OAuth works. Point it at the endpoint above. Gateways that cannot set `Authorization` can send `x-api-key: YOUR_API_KEY`.
+
+Write tools need a key created with **Allow changes (write tools)** on the MCP page. Read-only keys return `{"error": "write_scope_required"}` for those tools and change nothing.
 
 ## Check it works
 
@@ -91,4 +102,4 @@ Ask: *"Find new winning apps in fitness."* The first call also confirms the key.
 
 ## Limits
 
-20 tool calls per month on a free account, 60 calls per minute on Pro. When a limit is hit the tool returns a message with the reset time instead of data.
+20 tool calls per month on a free account, 60 calls per minute on Pro. When a limit is hit the tool returns a message with the reset time instead of data. Invalid arguments are rejected before the tool runs and do not spend a call.
