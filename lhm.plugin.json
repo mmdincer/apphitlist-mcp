@@ -1,8 +1,8 @@
 {
   "identifier": "apphitlist",
   "name": "AppHitlist",
-  "version": "1.0.0",
-  "description": "AppHitlist App Store research MCP: find top-earning and newly winning apps, chart movers, long-running Meta ads, and review complaints.",
+  "version": "1.1.0",
+  "description": "AppHitlist App Store research MCP: new winning apps, chart movers, keywords, competitors, ads, complaints and write tools.",
   "author": "Muhammet Mustafa Dincer",
   "authorUrl": "https://github.com/mmdincer",
   "category": "productivity",
@@ -23,8 +23,15 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "category": { "type": "string" },
-          "limit": { "type": "number" }
+          "category": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
         }
       }
     },
@@ -34,8 +41,15 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "category": { "type": "string" },
-          "limit": { "type": "number" }
+          "category": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
         }
       }
     },
@@ -45,12 +59,27 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "country": { "type": "string" },
-          "chart": { "type": "string" },
-          "category": { "type": "string" },
-          "days": { "type": "number" },
-          "date": { "type": "string" },
-          "limit": { "type": "number" }
+          "country": {
+            "type": "string"
+          },
+          "chart": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
         }
       }
     },
@@ -60,11 +89,20 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string" },
-          "limit": { "type": "number" }
-        },
-        "required": ["query"]
-      }
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "query"
+      ]
     },
     {
       "name": "get_app",
@@ -72,9 +110,52 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "app": { "type": "string" }
-        },
-        "required": ["app"]
+          "app": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "get_category_overview",
+      "description": "One-call category snapshot: new winners, top earners, chart movers, complaints",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "category"
+      ]
+    },
+    {
+      "name": "get_new_winners_report",
+      "description": "Latest published new-winners report, or one by slug",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "string"
+          }
+        }
       }
     },
     {
@@ -83,8 +164,15 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "category": { "type": "string" },
-          "limit": { "type": "number" }
+          "category": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
         }
       }
     },
@@ -94,11 +182,20 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "app": { "type": "string" },
-          "limit": { "type": "number" }
-        },
-        "required": ["app"]
-      }
+          "app": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
     },
     {
       "name": "get_app_complaints",
@@ -106,10 +203,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "app": { "type": "string" }
-        },
-        "required": ["app"]
-      }
+          "app": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
     },
     {
       "name": "get_category_complaints",
@@ -117,11 +218,248 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "category": { "type": "string" },
-          "kind": { "type": "string" },
-          "limit": { "type": "number" }
-        },
-        "required": ["category"]
+          "category": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "category"
+      ]
+    },
+    {
+      "name": "explore_keyword",
+      "description": "Keyword research: popularity, difficulty, top apps and related terms (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "fields": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "term"
+      ]
+    },
+    {
+      "name": "list_your_apps",
+      "description": "Apps in Your Apps with keyword counts and links (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_keyword_ranks",
+      "description": "Tracked keyword ranks for your app (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "fields": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "get_competitor_analysis",
+      "description": "Comparison table, keyword gaps, positioning and recent competitor activity (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "fields": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "track_keyword",
+      "description": "Add a keyword to your app's keyword tracking (Pro, write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app",
+        "term"
+      ]
+    },
+    {
+      "name": "untrack_keyword",
+      "description": "Stop tracking a keyword (Pro, write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app",
+        "term"
+      ]
+    },
+    {
+      "name": "add_competitor",
+      "description": "Add a competitor to one of your apps (Pro, write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "competitor": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app",
+        "competitor"
+      ]
+    },
+    {
+      "name": "remove_competitor",
+      "description": "Remove a competitor from one of your apps (Pro, write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "competitor": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app",
+        "competitor"
+      ]
+    },
+    {
+      "name": "follow_app",
+      "description": "Add an app to the watchlist for email alerts (write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "unfollow_app",
+      "description": "Remove an app from the watchlist (write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "set_alert_preferences",
+      "description": "Turn alert emails on or off and pick daily or weekly (Pro, write)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "emailEnabled": {
+            "type": "boolean"
+          },
+          "frequency": {
+            "type": "string"
+          }
+        }
       }
     }
   ]
