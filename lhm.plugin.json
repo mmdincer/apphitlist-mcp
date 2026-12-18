@@ -1,8 +1,8 @@
 {
   "identifier": "apphitlist",
   "name": "AppHitlist",
-  "version": "1.3.0",
-  "description": "AppHitlist App Store research MCP: new winning apps, chart movers, keywords, competitors, ads, complaints and write tools.",
+  "version": "1.4.0",
+  "description": "AppHitlist App Store research MCP: new winning apps, chart movers, keywords, competitors, ads, screens, paywalls, complaints and write tools.",
   "author": "Muhammet Mustafa Dincer",
   "authorUrl": "https://github.com/mmdincer",
   "category": "productivity",
@@ -195,6 +195,51 @@
       },
       "required": [
         "app"
+      ]
+    },
+    {
+      "name": "get_app_screens",
+      "description": "Onboarding screens and paywalls for one app (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "app"
+      ]
+    },
+    {
+      "name": "find_screens",
+      "description": "Browse onboarding screens or paywalls across apps (Pro)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "kind"
       ]
     },
     {

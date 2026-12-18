@@ -5,7 +5,7 @@ description: Research iOS App Store apps with the AppHitlist MCP server. Use whe
 
 # AppHitlist MCP
 
-AppHitlist is an App Store research tool for indie developers. This skill tells you which of its 22 MCP tools to call for which question, how to chain them, which tools change the account, and how to read the results. Coverage is iOS only.
+AppHitlist is an App Store research tool for indie developers. This skill tells you which of its 24 MCP tools to call for which question, how to chain them, which tools change the account, and how to read the results. Coverage is iOS only.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ AppHitlist is an App Store research tool for indie developers. This skill tells 
 | Revenue and downloads | Bands: `revenueRange` (for example `$10K–$25K`, `$1M+`) and `downloadsRange` (for example `5K–10K`) | One monthly figure: `latestRevenueUsd`, `latestDownloads` |
 | Price, rating, rating count | Not returned | Returned by `find_top_earning_apps`, `search_apps`, `find_chart_movers`, `get_app`, `get_category_overview` and `get_competitor_analysis` |
 | `get_app` extras | None | Price, currency, rating, in-app purchase flag, store URL, description, 30-day chart rank summary |
-| Keyword, rank, competitor, report-complaint and ad tools | Return `{"error": "subscription_required", "upgradeUrl": ...}` (except the free showcase app's complaint themes and ads) | Available |
+| Keyword, rank, competitor, report-complaint and ad tools | Return `{"error": "subscription_required", "upgradeUrl": ...}` (except the free showcase app's complaint themes, ads and screens) | Available |
 | `follow_app` | Up to 3 apps with a write-enabled key | Unlimited with a write-enabled key |
 | Limits | 20 calls a month | 60 calls a minute, no monthly cap |
 
@@ -48,6 +48,8 @@ How to behave:
 | "Where does my app rank for its tracked keywords?" | `get_keyword_ranks` (`app`, optional `country`, `days`, `fields`), Pro |
 | "How do I compare to my competitors?" "Which keywords do they rank for that I don't?" | `get_competitor_analysis` (`app`, optional `country`, `days`, `limit`, `fields`), Pro |
 | "Which ads has X been running longest?" | `get_app_ads` (`app`), Pro |
+| "Show the onboarding screens or paywall of X" | `get_app_screens` (`app`, optional `kind`), Pro |
+| "Which apps have onboarding screens or paywalls?" | `find_screens` (`kind`: `onboarding` or `paywall`), Pro |
 | "Which ads work in Food & Drink?" | `find_longest_running_ads` (optional `category`), Pro |
 | "What do users hate about X?" | `get_app_complaints` (`app`), Pro |
 | "What do users complain about in category Y?" "Pricing or billing complaints?" | `get_category_complaints` (`category`, optional `kind`), Pro |
@@ -63,7 +65,7 @@ Parameter facts, all verified against the tool schemas:
 - `app` accepts an App Store URL, a numeric id or a name. A name resolves to the top search match, so for common names run `search_apps` first and use the numeric id or URL. Personal tools need the app to be in Your Apps; otherwise they return `app_not_tracked` (use `list_your_apps` to see which apps are there).
 - List tools take `limit` and `offset`; responses include `hasMore` (and `total` where known). Keep `limit` small on free keys.
 - `fields`: `compact` (default) or `full`. `full` adds icon links and lookup time for `explore_keyword`; daily history for `get_keyword_ranks`; positioning map and recent activity for `get_competitor_analysis`; full section paragraphs for `get_new_winners_report`.
-- `limit` ranges: 1–50 for `find_new_winning_apps`, `find_top_earning_apps`, `find_chart_movers` and the `get_competitor_analysis` gap limit; 1–10 for `search_apps`; 1–20 for the two ad tools; 1–30 for `get_category_complaints`; 1–20 for `explore_keyword`; 1–100 for `get_keyword_ranks`; 1–10 for `get_category_overview`.
+- `limit` ranges: 1–50 for `find_new_winning_apps`, `find_top_earning_apps`, `find_chart_movers` and the `get_competitor_analysis` gap limit; 1–10 for `search_apps`; 1–20 for the two ad tools; 1–24 for `get_app_screens`; 1–8 for `find_screens`; 1–30 for `get_category_complaints`; 1–20 for `explore_keyword`; 1–100 for `get_keyword_ranks`; 1–10 for `get_category_overview`.
 - `find_chart_movers`: `chart` is `grossing` (default), `free` or `paid`; `country` is a two-letter code (default `us`, 36 supported); `days` is 1–28 (1 is day over day, 7 is week over week); `date` is `YYYY-MM-DD` in UTC, default latest.
 - `find_new_winning_apps` leaves games out unless `category` is `Games`. If nothing matches, say so and offer another category, longer `days` or another country.
 - `explore_keyword` supports 14 storefronts (us, gb, de, fr, ca, au, jp, kr, br, it, es, nl, mx, tw); an unsupported country returns `unsupported_country` with the list. Live lookups are cached for 24 hours.

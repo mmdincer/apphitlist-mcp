@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apphitlist",
-  "version": "1.3.0",
-  "description": "AppHitlist App Store research MCP: new winning apps, chart movers, keyword research, rank tracking, competitor analysis, Meta ads, complaints and write tools.",
+  "version": "1.4.0",
+  "description": "AppHitlist App Store research MCP: new winning apps, chart movers, keyword research, rank tracking, competitor analysis, Meta ads, screens, paywalls, complaints and write tools.",
   "author": {
     "name": "Muhammet Mustafa Dincer",
     "url": "https://github.com/mmdincer"

@@ -30,6 +30,8 @@ Paste these into Claude, Cursor, ChatGPT or any assistant connected to the AppHi
 
 > Which Meta ads have been running the longest in Food & Drink, and what hook and call to action do they use? Also show the ads for the top two apps in the category. (find_longest_running_ads, get_app_ads)
 
+> Show paywall screens for apps that already have them, then open the paywall flow of the highest-earning one. (find_screens, get_app_screens)
+
 ## Weekly chart watch
 
 > What climbed the US top grossing chart in Games this week and what entered the list? Separate risers from new entries, and flag any app that isn't really new to the market. (find_chart_movers)

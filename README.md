@@ -4,7 +4,7 @@
 
 Connect Claude, Cursor, ChatGPT and other MCP clients to [AppHitlist](https://apphitlist.com/?utm_source=github&utm_medium=repo&utm_campaign=apphitlist-mcp&utm_content=readme-intro), an App Store research tool for indie developers. Ask your assistant which new apps already earn money, which apps are climbing the daily charts, how hard a keyword is, who your competitors rank against, how long an app's Meta ads have run, and what users complain about.
 
-AppHitlist exposes a **remote MCP server** with 22 tools. There is nothing to install or run locally. This repository holds the setup guide, the tool reference, a prompt library and an agent skill. It is not the server source code.
+AppHitlist exposes a **remote MCP server** with 24 tools. There is nothing to install or run locally. This repository holds the setup guide, the tool reference, a prompt library and an agent skill. It is not the server source code.
 
 - Endpoint: `https://apphitlist.com/api/mcp` (streamable HTTP)
 - Auth: OAuth 2.1 (PKCE, dynamic client registration) or an API key as `Authorization: Bearer <key>` (the `x-api-key` header also works)
@@ -53,6 +53,8 @@ Clients that support remote MCP OAuth can connect to the same URL without a key;
 | `get_new_winners_report` | Latest published new-winners report, or one by slug | Free and Pro |
 | `find_longest_running_ads` | Active Meta ads that have run the longest | Pro |
 | `get_app_ads` | Active Meta ads for one app | Pro |
+| `get_app_screens` | Onboarding screens and paywalls for one app | Pro |
+| `find_screens` | Browse onboarding screens or paywalls across apps | Pro |
 | `get_category_complaints` | Common complaint topics from 1 and 2 star reviews in a category | Pro |
 | `get_app_complaints` | Complaint themes for one app | Pro |
 | `explore_keyword` | Keyword research: popularity, difficulty, traffic, opportunity, top apps, related terms | Pro |
@@ -76,7 +78,7 @@ Parameters, defaults, output shapes and errors are in [docs/tools.md](docs/tools
 | Calls | 20 tool calls per month | No monthly cap, 60 calls per minute |
 | Revenue and downloads | Ranges (`revenueRange`, `downloadsRange`) | One monthly figure (`latestRevenueUsd`, `latestDownloads`), not a range |
 | Price and ratings | Not included | Included in search, top earners, chart movers and app details |
-| Ads, complaints, keyword, rank and competitor tools | Return `subscription_required` | Included |
+| Ads, screens, paywalls, complaints, keyword, rank and competitor tools | Return `subscription_required` | Included |
 | Write tools | Need a write-enabled key; `follow_app` works up to 3 apps | All write tools need a write-enabled key or OAuth `mcp:write` |
 
 Revenue and download figures come from AppHitlist's own model. See the [pricing page](https://apphitlist.com/pricing?utm_source=github&utm_medium=repo&utm_campaign=apphitlist-mcp&utm_content=readme-pricing) for current plans.

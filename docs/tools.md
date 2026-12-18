@@ -1,6 +1,6 @@
 # Tool reference
 
-Twenty-two tools. All return JSON text. Most successful responses carry a `note` field. Arguments are validated against the schemas below; an argument that fails validation is rejected before the tool runs with the client's input validation error and does not spend a call. Named errors are JSON objects with an `error` field.
+Twenty-four tools. All return JSON text. Most successful responses carry a `note` field. Arguments are validated against the schemas below; an argument that fails validation is rejected before the tool runs with the client's input validation error and does not spend a call. Named errors are JSON objects with an `error` field.
 
 ## Plans and scopes
 
@@ -34,7 +34,7 @@ A two-letter storefront code such as `us`, `gb`, `de`, `jp` or `tr`. Chart tools
 
 ### Pagination
 
-List tools take `limit` and `offset` (0 to 1000). `offset` pages through the same ordering. Responses include `hasMore` and, where known, `total`. Tools with pagination: `find_new_winning_apps`, `find_top_earning_apps`, `find_chart_movers`, `find_longest_running_ads`, `get_category_complaints`, `search_apps`, `get_app_ads`, `list_your_apps`, `get_keyword_ranks` and the keyword gaps of `get_competitor_analysis`.
+List tools take `limit` and `offset` (0 to 1000). `offset` pages through the same ordering. Responses include `hasMore` and, where known, `total`. Tools with pagination: `find_new_winning_apps`, `find_top_earning_apps`, `find_chart_movers`, `find_longest_running_ads`, `get_category_complaints`, `search_apps`, `get_app_ads`, `get_app_screens`, `find_screens`, `list_your_apps`, `get_keyword_ranks` and the keyword gaps of `get_competitor_analysis`.
 
 ### `fields`
 
@@ -151,6 +151,31 @@ Active Meta ads for one app, longest running first.
 | `offset` | integer 0–1000, default 0 | Applied to the longest-running list |
 
 Returns `appId`, `offset`, `totalAds` and `ads[]` (`title`, `body`, `format`, `cta`, `linkUrl`, `platforms`, `startedAt`, `endedAt`, `daysRunning`, `copies`).
+
+### `get_app_screens` (Pro)
+
+Onboarding screens and paywalls for one app, in flow order. A free key can call this for the showcase app.
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `app` | string | Required |
+| `kind` | `onboarding` \| `paywall`, optional | Leave out for both |
+| `limit` | integer 1–24, default 12 | |
+| `offset` | integer 0–1000, default 0 | |
+
+Returns `appId`, `kind`, `offset`, `total`, `hasMore` and `screens[]` (`kind`, `position`, `title`, `imageUrl`).
+
+### `find_screens` (Pro)
+
+Browse onboarding screens or paywall screens across apps. Each row is one app with its screens in flow order. A row returns the first screens of that flow; `screenCount` can be higher, and `get_app_screens` pages through the rest.
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `kind` | `onboarding` \| `paywall` | Required |
+| `limit` | integer 1–8, default 4 | Apps per page |
+| `offset` | integer 0–1000, default 0 | |
+
+Returns `kind`, `offset`, `total`, `screenTotal`, `hasMore` and `apps[]` with `id`, `name`, `publisher`, `category`, `profileUrl`, `latestRevenueUsd`, `latestDownloads`, `rating`, `ratingCount`, `screenCount` and `screens[]` (`kind`, `position`, `title`, `imageUrl`).
 
 ### `get_category_complaints` (Pro)
 
